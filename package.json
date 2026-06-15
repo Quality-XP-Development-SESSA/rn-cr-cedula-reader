@@ -1,0 +1,89 @@
+{
+  "name": "rn-cr-cedula-reader",
+  "version": "1.0.0",
+  "description": "React Native module for scanning Costa Rica Cédulas de Identidad. Detects PDF417 and QR codes from the device camera, decrypts PDF417 binary payloads with the official 17-byte XOR key, and returns structured identity fields.",
+  "main": "lib/commonjs/index.js",
+  "module": "lib/esm/index.js",
+  "types": "lib/commonjs/index.d.ts",
+  "source": "src/index.ts",
+  "exports": {
+    ".": {
+      "import": "./lib/esm/index.js",
+      "require": "./lib/commonjs/index.js",
+      "types": "./lib/commonjs/index.d.ts"
+    },
+    "./camera": {
+      "import": "./lib/esm/camera.js",
+      "require": "./lib/commonjs/camera.js",
+      "types": "./lib/commonjs/camera.d.ts"
+    }
+  },
+  "files": [
+    "lib/",
+    "src/",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx"
+  ],
+  "keywords": [
+    "react-native",
+    "cedula",
+    "costa-rica",
+    "pdf417",
+    "qr-code",
+    "barcode",
+    "scanner",
+    "identity",
+    "xor",
+    "biometric",
+    "latin-america",
+    "rn-cr-cedula-reader"
+  ],
+  "author": "QXD - Quality XP Development <hello@qxd.dev> (https://qxd.dev)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Quality-XP-Development-SESSA/rn-cr-cedula-reader.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Quality-XP-Development-SESSA/rn-cr-cedula-reader/issues"
+  },
+  "homepage": "https://github.com/Quality-XP-Development-SESSA/rn-cr-cedula-reader#readme",
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-native": ">=0.73.0",
+    "react-native-vision-camera": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {},
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/react": "^18.0.0",
+    "@types/react-native": "^0.73.0",
+    "jest": "^29.5.0",
+    "react": "^18.3.0",
+    "react-native": "^0.73.0",
+    "react-native-vision-camera": "^4.7.3",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.3.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.json",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "clean": "rm -rf lib/",
+    "prebuild": "npm run clean",
+    "test": "jest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run test && npm run build"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": ["**/src/*.test.ts", "**/src/*.test.tsx"],
+    "transform": {
+      "^.+\\.tsx?$": ["ts-jest", { "tsconfig": "tsconfig.test.json" }]
+    }
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
