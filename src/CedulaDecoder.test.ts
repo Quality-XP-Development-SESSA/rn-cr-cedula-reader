@@ -10,7 +10,7 @@ import {
   decryptPDF417Payload,
   parseCedulaFields,
   decodeScan,
-} from '../src/CedulaDecoder';
+} from './CedulaDecoder';
 
 // ---------------------------------------------------------------------------
 // hexStringToBytes
@@ -73,10 +73,16 @@ describe('decryptPDF417Payload', () => {
     expect(firstHalf).toBe(secondHalf);
   });
 
-  it('replaces non-alphanumeric bytes with space', () => {
-    // 0x00 XOR 0x27 = 0x27 which is "'" — not alphanumeric, should be space
-    const result = decryptPDF417Payload([0x00]);
+  it('replaces control character bytes with space', () => {
+    // 0x27 XOR 0x27 (key[0]) = 0x00 (NUL) — control char, must become space
+    const result = decryptPDF417Payload([0x27]);
     expect(result).toBe(' ');
+  });
+
+  it('preserves printable ASCII (including punctuation)', () => {
+    // 0x00 XOR 0x27 (key[0]) = 0x27 = "'" — printable ASCII, must be kept
+    const result = decryptPDF417Payload([0x00]);
+    expect(result).toBe("'");
   });
 });
 
